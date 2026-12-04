@@ -112,9 +112,11 @@ get_components_cran <- function(pkg_name, cran_db = NULL, cache_root = "~/CRAN")
 #'
 #' @param pkg_name Package name
 #' @param repo_url GitHub repository URL (optionally including /tree/branch/path)
+#' @param date Optional date ("YYYY-MM-DD"). If given, the repository is read
+#'   as of the last commit on or before this date instead of its current state.
 #' @return A data.frame with package, component, and function names
 #' @export
-get_components_github <- function(pkg_name, repo_url) {
+get_components_github <- function(pkg_name, repo_url, date = NULL) {
 
   empty <- data.frame(
     package   = character(),
@@ -131,7 +133,15 @@ get_components_github <- function(pkg_name, repo_url) {
   subdir <- regmatches(repo_url, m)[[1]][2]
 
   repo_root_url <- sub("/tree/.*$", "", repo_url)
-  repo_tar <- paste0(repo_root_url, "/archive/HEAD.tar.gz")
+  ref <- "HEAD"
+  if (!is.null(date)) {
+    ref <- github_ref_at(repo_url, date)
+    if (is.na(ref)) {
+      message("No commit on or before ", date, " for ", pkg_name)
+      return(empty)
+    }
+  }
+  repo_tar <- paste0(repo_root_url, "/archive/", ref, ".tar.gz")
   dest <- file.path(temp_dir, "repo.tar.gz")
 
   ok <- tryCatch(

@@ -27,15 +27,23 @@ which_dep_cran <- function(pkgs, cran_db) {
 #' Determine ggplot2 dependency for a GitHub package
 #'
 #' @param repo_url GitHub repository URL
+#' @param date Optional date ("YYYY-MM-DD"). If given, DESCRIPTION is read as of
+#'   the last commit on or before this date instead of its current state.
 #' @return One of "depends", "imports", "suggests", or NA
 #' @export
-which_dep_github <- function(repo_url) {
+which_dep_github <- function(repo_url, date = NULL) {
+
+  ref <- "HEAD"
+  if (!is.null(date)) {
+    ref <- github_ref_at(repo_url, date)
+    if (is.na(ref)) return(NA_character_)
+  }
 
   repo_url <- sub("/tree/[^/]+(/.*)?$", "", repo_url)
 
   base <- sub(
     "^https://github\\.com/([^/]+)/([^/]+)$",
-    "https://raw.githubusercontent.com/\\1/\\2/HEAD",
+    paste0("https://raw.githubusercontent.com/\\1/\\2/", ref),
     repo_url
   )
 
