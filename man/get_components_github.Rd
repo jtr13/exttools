@@ -4,12 +4,15 @@
 \alias{get_components_github}
 \title{Extract ggplot2 grammar components from a GitHub repository}
 \usage{
-get_components_github(pkg_name, repo_url)
+get_components_github(pkg_name, repo_url, date = NULL)
 }
 \arguments{
 \item{pkg_name}{Package name}
 
 \item{repo_url}{GitHub repository URL (optionally including /tree/branch/path)}
+
+\item{date}{Optional date ("YYYY-MM-DD"). If given, the repository is read
+as of the last commit on or before this date instead of its current state.}
 }
 \value{
 A data.frame with package, component, and function names

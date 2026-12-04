@@ -4,10 +4,13 @@
 \alias{which_dep_github}
 \title{Determine ggplot2 dependency for a GitHub package}
 \usage{
-which_dep_github(repo_url)
+which_dep_github(repo_url, date = NULL)
 }
 \arguments{
 \item{repo_url}{GitHub repository URL}
+
+\item{date}{Optional date ("YYYY-MM-DD"). If given, DESCRIPTION is read as of
+the last commit on or before this date instead of its current state.}
 }
 \value{
 One of "depends", "imports", "suggests", or NA
