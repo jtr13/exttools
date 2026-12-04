@@ -5,7 +5,7 @@ Extract ggplot2 grammar components from a GitHub repository
 ## Usage
 
 ``` r
-get_components_github(pkg_name, repo_url)
+get_components_github(pkg_name, repo_url, date = NULL)
 ```
 
 ## Arguments
@@ -17,6 +17,11 @@ get_components_github(pkg_name, repo_url)
 - repo_url:
 
   GitHub repository URL (optionally including /tree/branch/path)
+
+- date:
+
+  Optional date ("YYYY-MM-DD"). If given, the repository is read as of
+  the last commit on or before this date instead of its current state.
 
 ## Value
 
