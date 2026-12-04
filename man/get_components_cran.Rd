@@ -10,7 +10,7 @@ get_components_cran(pkg_name, cran_db = NULL, cache_root = "~/CRAN")
 \item{pkg_name}{Character scalar. CRAN package name.}
 
 \item{cran_db}{Optional CRAN package database as returned by
-\code{\link[tools:CRANtools]{tools::CRAN_package_db()}}. If \code{NULL}, it is computed on demand.}
+\code{\link[tools:CRAN_package_db]{tools::CRAN_package_db()}}. If \code{NULL}, it is computed on demand.}
 
 \item{cache_root}{Character scalar. Root directory used for on-disk caching of
 extracted \code{NAMESPACE} files. Default is \code{"~/CRAN"}.}
@@ -56,5 +56,5 @@ out2 <- get_components_cran("ggridges")
 
 }
 \seealso{
-\code{\link[tools:CRANtools]{tools::CRAN_package_db()}}, \code{\link[utils:download.file]{utils::download.file()}}, \code{\link[utils:untar]{utils::untar()}}
+\code{\link[tools:CRAN_package_db]{tools::CRAN_package_db()}}, \code{\link[utils:download.file]{utils::download.file()}}, \code{\link[utils:untar]{utils::untar()}}
 }

@@ -13,7 +13,7 @@ get_first_all(user, repo, fname, cran_db = NULL, archive_df = NULL)
 
 \item{fname}{Character scalar. Symbol to look up (e.g. \code{"pivot_longer"}).}
 
-\item{cran_db}{Optional \code{data.frame} returned by \code{\link[tools:CRANtools]{tools::CRAN_package_db()}}.
+\item{cran_db}{Optional \code{data.frame} returned by \code{\link[tools:CRAN_package_db]{tools::CRAN_package_db()}}.
 If \code{NULL}, it is retrieved internally.}
 
 \item{archive_df}{Optional archive lookup \code{data.frame} with columns
